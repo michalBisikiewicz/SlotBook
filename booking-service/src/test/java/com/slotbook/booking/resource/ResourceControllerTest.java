@@ -3,6 +3,7 @@ package com.slotbook.booking.resource;
 
 
 import com.slotbook.booking.exception.ResourceNotFoundException;
+import com.slotbook.booking.reservation.ReservationService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -33,6 +34,9 @@ public class ResourceControllerTest {
 
     @MockitoBean
     private ResourceService resourceService;
+
+    @MockitoBean
+    private ReservationService reservationService;
 
     @Test
     void returnsListOfResourcesAsJson() throws Exception {

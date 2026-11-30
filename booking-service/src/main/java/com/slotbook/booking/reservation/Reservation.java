@@ -1,5 +1,6 @@
 package com.slotbook.booking.reservation;
 
+import com.slotbook.booking.exception.ReservationAlreadyCancelledException;
 import com.slotbook.booking.exception.ReservationCancellationTooLateException;
 import com.slotbook.booking.resource.Resource;
 import jakarta.persistence.*;
@@ -81,10 +82,7 @@ public class Reservation {
         this.customerEmail = customerEmail;
     }
 
-    public void cancel(LocalDateTime now) {
-        if (now.isAfter(startTime.minusHours(2))) {
-            throw new ReservationCancellationTooLateException("The reservation cannot be cancel. It is less than 2 hours before reservation.");
-        }
+    public void cancel() {
         this.reservationStatus = ReservationStatus.CANCELLED;
     }
 }
