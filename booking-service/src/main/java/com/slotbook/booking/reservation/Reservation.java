@@ -1,7 +1,5 @@
 package com.slotbook.booking.reservation;
 
-import com.slotbook.booking.exception.ReservationAlreadyCancelledException;
-import com.slotbook.booking.exception.ReservationCancellationTooLateException;
 import com.slotbook.booking.resource.Resource;
 import jakarta.persistence.*;
 
