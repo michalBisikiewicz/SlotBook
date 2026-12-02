@@ -21,12 +21,6 @@ class HelloControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockitoBean
-    private ResourceService resourceService;
-
-    @MockitoBean
-    private ReservationService reservationService;
-
     @Test
     void returnsHelloMessageAsJson() throws Exception {
         mockMvc.perform(get("/api/hello"))

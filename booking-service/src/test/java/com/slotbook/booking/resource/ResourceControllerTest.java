@@ -35,9 +35,6 @@ public class ResourceControllerTest {
     @MockitoBean
     private ResourceService resourceService;
 
-    @MockitoBean
-    private ReservationService reservationService;
-
     @Test
     void returnsListOfResourcesAsJson() throws Exception {
         mockMvc.perform(get("/api/resources"))
