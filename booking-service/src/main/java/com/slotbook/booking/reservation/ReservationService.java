@@ -53,14 +53,20 @@ public class ReservationService {
         LocalDateTime now = LocalDateTime.now(clock);
 
         if (reservation.getReservationStatus() == ReservationStatus.CANCELLED) {
-            throw new ReservationAlreadyCancelledException("Reservation is already cancelled");
+            throw new ReservationAlreadyCancelledException("Reservation is already cancelled: " + id);
         }
         if (now.isAfter(reservation.getStartTime().minusHours(2))) {
-            throw new ReservationCancellationTooLateException("Reservation can be cancelled at most 2 hours before start");
+            throw new ReservationCancellationTooLateException("Reservation can be cancelled at most 2 hours before start: " + id);
         }
 
         reservation.cancel();
         Reservation saved = reservationRepository.save(reservation);
         return toResponse(saved);
+    }
+
+    public ReservationResponse getById(UUID reservationId) {
+        return reservationRepository.findById(reservationId)
+                .map(this::toResponse)
+                .orElseThrow(() -> new ReservationNotFoundException("Reservation not found: " + reservationId));
     }
 }

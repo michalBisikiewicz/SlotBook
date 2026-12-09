@@ -3,6 +3,7 @@ package com.slotbook.booking.reservation;
 import com.slotbook.booking.exception.*;
 import com.slotbook.booking.resource.Resource;
 import com.slotbook.booking.resource.ResourceRepository;
+import com.slotbook.booking.resource.ResourceResponse;
 import com.slotbook.booking.resource.ResourceType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,6 +42,39 @@ public class ReservationServiceTest {
                 LocalTime.parse("22:00"), true);
         return new Reservation(resource, "John Doe", start, start.plusHours(1), "JohnDoe@gmail.com",
                 LocalDateTime.of(2026, 11, 30, 9, 0));
+    }
+
+    @Test
+    void getByIdReturnsReservation() {
+        UUID reservationId = UUID.randomUUID();
+        Resource resource = new Resource("Court", ResourceType.COURT, LocalTime.parse("06:00"),
+                LocalTime.parse("22:00"), true);
+        Reservation reservation = new Reservation(
+                resource,
+                "John Doe",
+                LocalDateTime.of(2026, 12, 1, 10, 0),
+                LocalDateTime.of(2026, 12, 1, 12, 0),
+                "johnDoe@gmail.com",
+                LocalDateTime.of(2026, 11, 30, 8, 0)
+        );
+
+        when(reservationRepository.findById(reservationId)).thenReturn(Optional.of(reservation));
+
+        ReservationResponse response = reservationService.getById(reservationId);
+
+        assertEquals("John Doe", response.customerName());
+        assertEquals("johnDoe@gmail.com", response.customerEmail());
+        assertEquals(ReservationStatus.CONFIRMED, response.status());
+        assertEquals(LocalDateTime.of(2026, 12, 1, 10, 0), response.startTime());
+        assertEquals(LocalDateTime.of(2026, 12, 1, 12, 0), response.endTime());
+    }
+
+    @Test
+    void getByIdThrowsWhenReservationNotFound() {
+        UUID reservationId = UUID.randomUUID();
+        when(reservationRepository.findById(reservationId)).thenReturn(Optional.empty());
+
+        assertThrows(ReservationNotFoundException.class, () -> reservationService.getById(reservationId));
     }
 
     @Test
