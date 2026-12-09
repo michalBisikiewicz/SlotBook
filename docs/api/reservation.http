@@ -1,0 +1,55 @@
+### List resources (copy an id into resourceId below; ids change after every restart)
+GET http://localhost:8080/api/resources
+Accept: application/json
+
+### Create a new reservation -> 201
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "resourceId": "f73bba3e-e1fd-430e-9fa2-c43cd0c66382",
+  "customerName": "POST Reservation Test",
+  "customerEmail": "JohnDoe@gmail.com",
+  "startTime": "2027-12-04T11:00:00",
+  "endTime": "2027-12-04T12:00:00"
+}
+
+### Get specific reservation by id -> 200
+GET http://localhost:8080/api/reservations/8c161a29-f6a4-4df4-b4de-7f5fe00dc0a9
+Accept: application/json
+
+### Create a new reservation with missing customerName -> 400
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "resourceId": "f73bba3e-e1fd-430e-9fa2-c43cd0c66382",
+  "customerName": "",
+  "customerEmail": "JohnDoe@gmail.com",
+  "startTime": "2027-12-04T11:00:00",
+  "endTime": "2027-12-04T12:00:00"
+}
+
+### Create a new reservation in a past -> 422
+POST http://localhost:8080/api/reservations
+Content-Type: application/json
+
+{
+  "resourceId": "f73bba3e-e1fd-430e-9fa2-c43cd0c66382",
+  "customerName": "John Doe",
+  "customerEmail": "JohnDoe@gmail.com",
+  "startTime": "2026-12-04T11:00:00",
+  "endTime": "2026-12-04T12:00:00"
+}
+
+### Cancel reservation by id -> 200
+POST http://localhost:8080/api/reservations/6d06bc12-4bfe-44e8-9c6f-f9f0e4141c8a/cancel
+Accept: application/json
+
+### Cancel reservation by id which is already cancelled (run after the previous cancel, same id) -> 409
+POST http://localhost:8080/api/reservations/6d06bc12-4bfe-44e8-9c6f-f9f0e4141c8a/cancel
+Accept: application/json
+
+### Get a reservation that does not exist -> 404
+GET http://localhost:8080/api/reservations/00000000-0000-0000-0000-000000000000
+Accept: application/json

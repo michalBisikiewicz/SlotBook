@@ -77,4 +77,24 @@ public class GlobalExceptionHandler {
                 HttpStatus.NOT_FOUND,
                 "Endpoint not found");
     }
+
+    @ExceptionHandler(ReservationCancellationTooLateException.class)
+    public ProblemDetail handleReservationCancellationTooLateException(ReservationCancellationTooLateException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
+    }
+
+    @ExceptionHandler(ReservationInPastException.class)
+    public ProblemDetail handleReservationInPastException(ReservationInPastException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
+    }
+
+    @ExceptionHandler(ReservationAlreadyCancelledException.class)
+    public ProblemDetail handleReservationAlreadyCancelledException(ReservationAlreadyCancelledException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(ReservationNotFoundException.class)
+    public ProblemDetail handleReservationNotFoundException(ReservationNotFoundException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    }
 }
